@@ -1,10 +1,10 @@
+using CatalogHub.Domain.Common;
+
 namespace CatalogHub.Domain.Products;
 
-public sealed class Product
+public sealed class Product : Entity
 {
     private const int MaxNameLength = 100;
-
-    public Guid Id { get; }
 
     public Sku Sku { get; private set; }
 
@@ -16,9 +16,8 @@ public sealed class Product
 
     public int Stock { get; private set; }
 
-    private Product(Guid id, Sku sku, string name, string? description, decimal price, int stock)
+    private Product(Sku sku, string name, string? description, decimal price, int stock)
     {
-        Id = id;
         Sku = sku;
         Name = name;
         Description = description;
@@ -55,6 +54,6 @@ public sealed class Product
             throw new ArgumentOutOfRangeException(nameof(stock), "Product stock cannot be negative.");
         }
 
-        return new Product(Guid.NewGuid(), sku, normalizedName, normalizedDescription, price, stock);
+        return new Product(sku, normalizedName, normalizedDescription, price, stock);
     }
 }

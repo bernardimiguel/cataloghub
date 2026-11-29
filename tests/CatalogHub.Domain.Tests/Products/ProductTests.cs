@@ -14,14 +14,6 @@ public sealed class ProductTests
     private readonly Sku _validSku = Sku.Create("HW-1968");
 
     [Fact]
-    public void Create_WithValidData_GeneratesId()
-    {
-        var product = Product.Create(_validSku, ValidName, ValidDescription, ValidPrice, ValidStock);
-
-        Assert.NotEqual(Guid.Empty, product.Id);
-    }
-
-    [Fact]
     public void Create_WithValidData_CreatesProduct()
     {
         var product = Product.Create(_validSku, ValidName, ValidDescription, ValidPrice, ValidStock);

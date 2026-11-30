@@ -4,7 +4,7 @@ namespace CatalogHub.Domain.Products;
 
 public sealed class Product : Entity
 {
-    private const int MaxNameLength = 100;
+    public const int MaxNameLength = 100;
 
     public Sku Sku { get; private set; }
 

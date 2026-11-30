@@ -4,7 +4,7 @@ namespace CatalogHub.Domain.Products;
 
 public sealed partial record Sku
 {
-    private const int MaxLength = 50;
+    public const int MaxLength = 50;
 
     public string Value { get; }
 

@@ -45,13 +45,14 @@ public sealed class CreateProductHandlerTests
     }
 
     [Fact]
-    public async Task HandleAsync_WithExistingSku_ThrowsInvalidOperationException()
+    public async Task HandleAsync_WithExistingSku_ThrowsDuplicateSkuException()
     {
         var command = new CreateProductCommand(ValidSku, ValidName, ValidDescription, ValidPrice, ValidStock);
         await _handler.HandleAsync(command);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() => _handler.HandleAsync(command));
+        var exception = await Assert.ThrowsAsync<DuplicateSkuException>(() => _handler.HandleAsync(command));
 
+        Assert.Equal(ValidSku, exception.Sku);
         Assert.Single(_repository.Products);
     }
 

@@ -12,7 +12,7 @@ public sealed class CreateProductHandler(IProductRepository productRepository)
 
         if (await productRepository.ExistsBySkuAsync(sku, cancellationToken))
         {
-            throw new InvalidOperationException($"A product with SKU '{sku.Value}' already exists.");
+            throw new DuplicateSkuException(sku.Value);
         }
 
         var product = Product.Create(sku, command.Name, command.Description, command.Price, command.Stock);

@@ -1,0 +1,15 @@
+using CatalogHub.Application.Products;
+
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CatalogHub.Application;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        services.AddScoped<CreateProductHandler>();
+
+        return services;
+    }
+}

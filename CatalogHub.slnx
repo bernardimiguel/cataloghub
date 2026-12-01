@@ -7,6 +7,7 @@
     <Project Path="src/CatalogHub.Worker/CatalogHub.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/CatalogHub.Api.Tests/CatalogHub.Api.Tests.csproj" />
     <Project Path="tests/CatalogHub.Application.Tests/CatalogHub.Application.Tests.csproj" />
     <Project Path="tests/CatalogHub.Domain.Tests/CatalogHub.Domain.Tests.csproj" />
   </Folder>

@@ -6,9 +6,11 @@ namespace CatalogHub.Api.Products;
 
 public static class ProductEndpoints
 {
+    private const string Route = "/products";
+
     public static IEndpointRouteBuilder MapProductEndpoints(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/products");
+        var group = app.MapGroup(Route);
 
         group.MapPost("/", CreateProductAsync);
 
@@ -22,6 +24,6 @@ public static class ProductEndpoints
     {
         var id = await handler.HandleAsync(command, cancellationToken);
 
-        return TypedResults.Created($"/products/{id}", id);
+        return TypedResults.Created($"{Route}/{id}", id);
     }
 }

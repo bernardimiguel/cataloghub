@@ -4,7 +4,7 @@ namespace CatalogHub.Application.Products;
 
 public sealed class CreateProductHandler(IProductRepository productRepository)
 {
-    public async Task<Guid> HandleAsync(CreateProductCommand command, CancellationToken cancellationToken = default)
+    public async Task<ProductResponse> HandleAsync(CreateProductCommand command, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
 
@@ -19,6 +19,6 @@ public sealed class CreateProductHandler(IProductRepository productRepository)
 
         await productRepository.AddAsync(product, cancellationToken);
 
-        return product.Id;
+        return ProductResponse.FromProduct(product);
     }
 }

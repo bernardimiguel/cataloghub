@@ -30,6 +30,11 @@ internal sealed class ProductRepository(CatalogHubDbContext dbContext) : IProduc
         return dbContext.Products.AnyAsync(product => product.Sku == sku, cancellationToken);
     }
 
+    public Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        return dbContext.Products.FirstOrDefaultAsync(product => product.Id == id, cancellationToken);
+    }
+
     private static bool IsUniqueKeyViolation(DbUpdateException exception)
     {
         return exception.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation };

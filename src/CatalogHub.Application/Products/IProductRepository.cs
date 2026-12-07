@@ -9,4 +9,8 @@ public interface IProductRepository
     Task AddAsync(Product product, CancellationToken cancellationToken = default);
 
     Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Product>> ListAsync(int skip, int take, CancellationToken cancellationToken = default);
+
+    Task<int> CountAsync(CancellationToken cancellationToken = default);
 }

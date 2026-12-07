@@ -29,4 +29,21 @@ internal sealed class FakeProductRepository : IProductRepository
 
         return Task.FromResult(product);
     }
+
+    public Task<IReadOnlyList<Product>> ListAsync(int skip, int take, CancellationToken cancellationToken = default)
+    {
+        IReadOnlyList<Product> products = _products
+            .OrderBy(product => product.Name)
+            .ThenBy(product => product.Id)
+            .Skip(skip)
+            .Take(take)
+            .ToList();
+
+        return Task.FromResult(products);
+    }
+
+    public Task<int> CountAsync(CancellationToken cancellationToken = default)
+    {
+        return Task.FromResult(_products.Count);
+    }
 }

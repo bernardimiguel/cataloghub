@@ -1,3 +1,4 @@
+using CatalogHub.Application.Common;
 using CatalogHub.Application.Products;
 
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -14,6 +15,7 @@ public static class ProductEndpoints
 
         group.MapPost("/", CreateProductAsync);
         group.MapGet("/{id:guid}", GetProductByIdAsync);
+        group.MapGet("/", ListProductsAsync);
 
         return app;
     }
@@ -36,5 +38,15 @@ public static class ProductEndpoints
         var product = await handler.HandleAsync(id, cancellationToken);
 
         return product is null ? TypedResults.NotFound() : TypedResults.Ok(product);
+    }
+
+    private static async Task<Ok<PagedResponse<ProductResponse>>> ListProductsAsync(
+        [AsParameters] ListProductsQuery query,
+        ListProductsHandler handler,
+        CancellationToken cancellationToken)
+    {
+        var products = await handler.HandleAsync(query, cancellationToken);
+
+        return TypedResults.Ok(products);
     }
 }

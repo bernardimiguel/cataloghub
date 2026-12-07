@@ -35,6 +35,22 @@ internal sealed class ProductRepository(CatalogHubDbContext dbContext) : IProduc
         return dbContext.Products.FirstOrDefaultAsync(product => product.Id == id, cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Product>> ListAsync(int skip, int take, CancellationToken cancellationToken = default)
+    {
+        return await dbContext.Products
+            .AsNoTracking()
+            .OrderBy(product => product.Name)
+            .ThenBy(product => product.Id)
+            .Skip(skip)
+            .Take(take)
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<int> CountAsync(CancellationToken cancellationToken = default)
+    {
+        return dbContext.Products.CountAsync(cancellationToken);
+    }
+
     private static bool IsUniqueKeyViolation(DbUpdateException exception)
     {
         return exception.InnerException is SqlException { Number: UniqueIndexViolation or UniqueConstraintViolation };

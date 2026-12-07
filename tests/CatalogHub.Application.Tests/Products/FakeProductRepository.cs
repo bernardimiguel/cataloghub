@@ -22,4 +22,11 @@ internal sealed class FakeProductRepository : IProductRepository
 
         return Task.FromResult(exists);
     }
+
+    public Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        var product = _products.FirstOrDefault(product => product.Id == id);
+
+        return Task.FromResult(product);
+    }
 }

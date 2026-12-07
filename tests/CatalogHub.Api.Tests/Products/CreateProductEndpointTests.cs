@@ -47,4 +47,17 @@ public sealed class CreateProductEndpointTests(CatalogHubApiFactory factory) : I
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Post_WithoutSku_ReturnsGeneratedSku()
+    {
+        var command = new CreateProductCommand(null, "Deora", null, 59.90m, 2);
+
+        var response = await _client.PostAsJsonAsync(ProductsUrl, command);
+
+        var product = await response.Content.ReadFromJsonAsync<ProductResponse>();
+
+        Assert.NotNull(product);
+        Assert.False(string.IsNullOrWhiteSpace(product.Sku));
+    }
 }

@@ -23,11 +23,11 @@ public sealed class CreateProductHandlerTests
     {
         var command = new CreateProductCommand(ValidSku, ValidName, ValidDescription, ValidPrice, ValidStock);
 
-        var productId = await _handler.HandleAsync(command);
+        var response = await _handler.HandleAsync(command);
 
         var product = Assert.Single(_repository.Products);
-        Assert.Equal(productId, product.Id);
-        Assert.Equal(ValidSku, product.Sku.Value);
+        Assert.Equal(product.Id, response.Id);
+        Assert.Equal(ValidSku, response.Sku);
     }
 
     [Theory]

@@ -21,6 +21,13 @@ internal sealed class FakeProductRepository : IProductRepository
         return Task.CompletedTask;
     }
 
+    public Task DeleteAsync(Product product, CancellationToken cancellationToken = default)
+    {
+        _products.Remove(product);
+
+        return Task.CompletedTask;
+    }
+
     public Task<bool> ExistsBySkuAsync(Sku sku, CancellationToken cancellationToken = default)
     {
         var exists = _products.Any(product => product.Sku == sku);

@@ -30,6 +30,13 @@ internal sealed class ProductRepository(CatalogHubDbContext dbContext) : IProduc
         return dbContext.SaveChangesAsync(cancellationToken);
     }
 
+    public Task DeleteAsync(Product product, CancellationToken cancellationToken = default)
+    {
+        dbContext.Products.Remove(product);
+
+        return dbContext.SaveChangesAsync(cancellationToken);
+    }
+
     public Task<bool> ExistsBySkuAsync(Sku sku, CancellationToken cancellationToken = default)
     {
         return dbContext.Products.AnyAsync(product => product.Sku == sku, cancellationToken);

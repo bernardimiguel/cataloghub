@@ -17,6 +17,7 @@ public static class ProductEndpoints
         group.MapGet("/{id:guid}", GetProductByIdAsync);
         group.MapGet("/", ListProductsAsync);
         group.MapPut("/{id:guid}", UpdateProductAsync);
+        group.MapDelete("/{id:guid}", DeleteProductAsync);
 
         return app;
     }
@@ -60,5 +61,15 @@ public static class ProductEndpoints
         var product = await handler.HandleAsync(id, command, cancellationToken);
 
         return product is null ? TypedResults.NotFound() : TypedResults.Ok(product);
+    }
+
+    private static async Task<Results<NoContent, NotFound>> DeleteProductAsync(
+        Guid id,
+        DeleteProductHandler handler,
+        CancellationToken cancellationToken)
+    {
+        var deleted = await handler.HandleAsync(id, cancellationToken);
+
+        return deleted ? TypedResults.NoContent() : TypedResults.NotFound();
     }
 }

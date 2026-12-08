@@ -10,6 +10,10 @@ public sealed class ProductTests
     private const string ValidDescription = "This is a sample product.";
     private const decimal ValidPrice = 19.99m;
     private const int ValidStock = 100;
+    private const string UpdatedName = "Updated Product";
+    private const string UpdatedDescription = "This is an updated product.";
+    private const decimal UpdatedPrice = 29.99m;
+    private const int UpdatedStock = 50;
 
     private readonly Sku _validSku = Sku.Create("HW-1968");
 
@@ -118,5 +122,44 @@ public sealed class ProductTests
     public void Create_WithInvalidStock_ThrowsArgumentOutOfRangeException()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => Product.Create(_validSku, ValidName, ValidDescription, ValidPrice, -1));
+    }
+
+    [Fact]
+    public void Update_WithValidData_UpdatesProduct()
+    {
+        var product = Product.Create(_validSku, ValidName, ValidDescription, ValidPrice, ValidStock);
+
+        product.Update(UpdatedName, UpdatedDescription, UpdatedPrice, UpdatedStock);
+
+        Assert.Equal(UpdatedName, product.Name);
+        Assert.Equal(UpdatedDescription, product.Description);
+        Assert.Equal(UpdatedPrice, product.Price);
+        Assert.Equal(UpdatedStock, product.Stock);
+    }
+
+    [Fact]
+    public void Update_WithInvalidPrice_ThrowsAndKeepsOriginalValues()
+    {
+        var product = Product.Create(_validSku, ValidName, ValidDescription, ValidPrice, ValidStock);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => product.Update(UpdatedName, UpdatedDescription, -1m, UpdatedStock));
+
+        Assert.Equal(ValidName, product.Name);
+        Assert.Equal(ValidDescription, product.Description);
+        Assert.Equal(ValidPrice, product.Price);
+        Assert.Equal(ValidStock, product.Stock);
+    }
+
+    [Fact]
+    public void Update_WithInvalidStock_ThrowsAndKeepsOriginalValues()
+    {
+        var product = Product.Create(_validSku, ValidName, ValidDescription, ValidPrice, ValidStock);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => product.Update(UpdatedName, UpdatedDescription, UpdatedPrice, -1));
+
+        Assert.Equal(ValidName, product.Name);
+        Assert.Equal(ValidDescription, product.Description);
+        Assert.Equal(ValidPrice, product.Price);
+        Assert.Equal(ValidStock, product.Stock);
     }
 }

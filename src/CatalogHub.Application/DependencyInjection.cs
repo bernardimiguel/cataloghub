@@ -11,6 +11,7 @@ public static class DependencyInjection
         services.AddScoped<CreateProductHandler>();
         services.AddScoped<GetProductByIdHandler>();
         services.AddScoped<ListProductsHandler>();
+        services.AddScoped<UpdateProductHandler>();
 
         return services;
     }

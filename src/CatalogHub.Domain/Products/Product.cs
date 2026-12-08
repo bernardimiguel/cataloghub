@@ -16,6 +16,31 @@ public sealed class Product : Entity
 
     public int Stock { get; private set; }
 
+    public static Product Create(Sku sku, string name, string? description, decimal price, int stock)
+    {
+        ArgumentNullException.ThrowIfNull(sku);
+
+        var normalizedName = NormalizeName(name);
+        var normalizedDescription = NormalizeDescription(description);
+        ValidatePrice(price);
+        ValidateStock(stock);
+
+        return new Product(sku, normalizedName, normalizedDescription, price, stock);
+    }
+
+    public void Update(string name, string? description, decimal price, int stock)
+    {
+        var normalizedName = NormalizeName(name);
+        var normalizedDescription = NormalizeDescription(description);
+        ValidatePrice(price);
+        ValidateStock(stock);
+
+        Name = normalizedName;
+        Description = normalizedDescription;
+        Price = price;
+        Stock = stock;
+    }
+
     private Product(Sku sku, string name, string? description, decimal price, int stock)
     {
         Sku = sku;
@@ -25,9 +50,8 @@ public sealed class Product : Entity
         Stock = stock;
     }
 
-    public static Product Create(Sku sku, string name, string? description, decimal price, int stock)
+    private static string NormalizeName(string name)
     {
-        ArgumentNullException.ThrowIfNull(sku);
         ArgumentNullException.ThrowIfNull(name);
 
         var normalizedName = name.Trim();
@@ -42,18 +66,27 @@ public sealed class Product : Entity
             throw new ArgumentException($"Product name cannot exceed {MaxNameLength} characters.", nameof(name));
         }
 
-        var normalizedDescription = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+        return normalizedName;
+    }
 
+    private static string? NormalizeDescription(string? description)
+    {
+        return string.IsNullOrWhiteSpace(description) ? null : description.Trim();
+    }
+
+    private static void ValidatePrice(decimal price)
+    {
         if (price <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(price), "Product price cannot be zero or negative.");
         }
+    }
 
+    private static void ValidateStock(int stock)
+    {
         if (stock < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(stock), "Product stock cannot be negative.");
         }
-
-        return new Product(sku, normalizedName, normalizedDescription, price, stock);
     }
 }

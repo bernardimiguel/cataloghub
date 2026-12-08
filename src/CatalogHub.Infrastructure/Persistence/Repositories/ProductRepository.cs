@@ -25,6 +25,11 @@ internal sealed class ProductRepository(CatalogHubDbContext dbContext) : IProduc
         }
     }
 
+    public Task UpdateAsync(Product product, CancellationToken cancellationToken = default)
+    {
+        return dbContext.SaveChangesAsync(cancellationToken);
+    }
+
     public Task<bool> ExistsBySkuAsync(Sku sku, CancellationToken cancellationToken = default)
     {
         return dbContext.Products.AnyAsync(product => product.Sku == sku, cancellationToken);

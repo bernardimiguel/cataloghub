@@ -10,5 +10,6 @@
     <Project Path="tests/CatalogHub.Api.Tests/CatalogHub.Api.Tests.csproj" />
     <Project Path="tests/CatalogHub.Application.Tests/CatalogHub.Application.Tests.csproj" />
     <Project Path="tests/CatalogHub.Domain.Tests/CatalogHub.Domain.Tests.csproj" />
+    <Project Path="tests/CatalogHub.Infrastructure.Tests/CatalogHub.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>

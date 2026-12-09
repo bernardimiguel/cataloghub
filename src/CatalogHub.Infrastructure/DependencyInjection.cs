@@ -1,7 +1,9 @@
 using CatalogHub.Application.Products;
+using CatalogHub.Application.Spreadsheets;
 using CatalogHub.Infrastructure.Persistence;
 using CatalogHub.Infrastructure.Persistence.Interceptors;
 using CatalogHub.Infrastructure.Persistence.Repositories;
+using CatalogHub.Infrastructure.Spreadsheets;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -27,6 +29,7 @@ public static class DependencyInjection
                 .AddInterceptors(serviceProvider.GetRequiredService<AuditInterceptor>()));
 
         services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddSingleton<ISpreadsheetReader, ExcelSpreadsheetReader>();
 
         return services;
     }
